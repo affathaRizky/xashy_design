@@ -1,16 +1,23 @@
 "use client";
 
-import { Suspense } from "react";
+import { Suspense, useEffect } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, Info, MessageCircle } from "lucide-react";
-import { buildWhatsAppUrl } from "@/lib/studio-data";
+import { buildWhatsAppUrl, openWhatsAppDirect } from "@/lib/studio-data";
 
 function RedirectContent() {
   const searchParams = useSearchParams();
   const project = searchParams.get("project") || "Jasa Desain";
   const decodedProject = decodeURIComponent(project);
   const whatsappUrl = buildWhatsAppUrl(decodedProject);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      openWhatsAppDirect(decodedProject);
+    }, 250);
+    return () => clearTimeout(timer);
+  }, [decodedProject]);
 
   return (
     <main className="min-h-screen bg-obsidian text-bone flex flex-col items-center justify-center p-6 text-center relative overflow-hidden">
@@ -34,8 +41,7 @@ function RedirectContent() {
 
         <a
           href={whatsappUrl}
-          target="_blank"
-          rel="noopener noreferrer"
+          onClick={(e) => openWhatsAppDirect(decodedProject, e)}
           className="w-full py-4 rounded-full font-display font-bold text-sm btn-primary flex items-center justify-center gap-2 mb-6"
         >
           <span>Buka WhatsApp Sekarang</span>

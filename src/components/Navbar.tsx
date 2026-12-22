@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import BrandMark from "./BrandMark";
-import { STUDIO, buildWhatsAppUrl, openExternalSafe } from "@/lib/studio-data";
+import { STUDIO, buildWhatsAppUrl, openWhatsAppDirect } from "@/lib/studio-data";
 
 const NAV_LINKS = [
   { num: "01", label: "Home", href: "/#home" },
@@ -80,15 +80,15 @@ export default function Navbar() {
 
           {/* Desktop CTA + Mobile Toggle */}
           <div className="flex items-center gap-2.5">
-            <button
+            <a
               id="nav-order-cta"
-              type="button"
-              onClick={(e) => openExternalSafe(buildWhatsAppUrl(), e)}
+              href={buildWhatsAppUrl()}
+              onClick={(e) => openWhatsAppDirect(undefined, e)}
               className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-semibold btn-ivory cursor-pointer"
             >
               <span>Mulai Order</span>
               <ArrowUpRight className="w-4 h-4" />
-            </button>
+            </a>
 
             <button
               id="nav-mobile-toggle"
@@ -139,17 +139,17 @@ export default function Navbar() {
           </div>
 
           <div className="space-y-5">
-            <button
-              type="button"
+            <a
+              href={buildWhatsAppUrl()}
               onClick={(e) => {
                 setIsOpen(false);
-                openExternalSafe(buildWhatsAppUrl(), e);
+                openWhatsAppDirect(undefined, e);
               }}
               className="w-full py-4 rounded-full font-display font-bold text-base btn-primary flex items-center justify-center gap-2 cursor-pointer"
             >
               <span>Chat via WhatsApp</span>
               <ArrowUpRight className="w-5 h-5" />
-            </button>
+            </a>
             <div className="flex items-center justify-between text-xs font-mono-tech text-stone">
               <span>{STUDIO.location}</span>
               <span>{STUDIO.instagramHandle}</span>

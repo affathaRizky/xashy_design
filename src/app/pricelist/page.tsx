@@ -19,7 +19,7 @@ import {
   OTHER_DESIGNS,
   OVERLAY_TIERS,
   buildWhatsAppUrl,
-  openExternalSafe,
+  openWhatsAppDirect,
 } from "@/lib/studio-data";
 
 type TabId = "all" | "overlay" | "karakter" | "lainnya";
@@ -193,19 +193,17 @@ function PriceListContent({ initialTab }: { initialTab: TabId }) {
                       </ul>
                     </div>
 
-                    <button
+                    <a
                       id={`order-overlay-${tier.id}`}
-                      type="button"
-                      onClick={(e) =>
-                        openExternalSafe(buildWhatsAppUrl(tier.orderName), e)
-                      }
+                      href={buildWhatsAppUrl(tier.orderName)}
+                      onClick={(e) => openWhatsAppDirect(tier.orderName, e)}
                       className={`w-full py-3.5 px-5 rounded-full font-display font-bold text-sm flex items-center justify-center gap-2 cursor-pointer ${
                         tier.highlighted ? "btn-primary" : "btn-ivory"
                       }`}
                     >
                       <span>Order {tier.name}</span>
                       <ArrowUpRight className="w-4 h-4" />
-                    </button>
+                    </a>
                   </article>
                 ))}
               </div>
@@ -262,17 +260,15 @@ function PriceListContent({ initialTab }: { initialTab: TabId }) {
                           ,-
                         </span>
                       </p>
-                      <button
+                      <a
                         id={`order-${item.id}`}
-                        type="button"
-                        onClick={(e) =>
-                          openExternalSafe(buildWhatsAppUrl(item.orderName), e)
-                        }
+                        href={buildWhatsAppUrl(item.orderName)}
+                        onClick={(e) => openWhatsAppDirect(item.orderName, e)}
                         className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-display font-bold text-sm btn-ivory cursor-pointer"
                       >
                         <span>Order Sekarang</span>
                         <ArrowUpRight className="w-4 h-4" />
-                      </button>
+                      </a>
                     </div>
                   </article>
                 ))}
@@ -341,17 +337,15 @@ function PriceListContent({ initialTab }: { initialTab: TabId }) {
                           ,-
                         </span>
                       </p>
-                      <button
+                      <a
                         id={`order-${item.id}`}
-                        type="button"
-                        onClick={(e) =>
-                          openExternalSafe(buildWhatsAppUrl(item.orderName), e)
-                        }
+                        href={buildWhatsAppUrl(item.orderName)}
+                        onClick={(e) => openWhatsAppDirect(item.orderName, e)}
                         className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full font-display font-bold text-xs uppercase tracking-wider btn-ghost group-hover:bg-ice group-hover:text-obsidian group-hover:border-ice transition-all cursor-pointer"
                       >
                         <span>Order</span>
                         <ArrowUpRight className="w-4 h-4" />
-                      </button>
+                      </a>
                     </div>
                   </article>
                 ))}
@@ -370,17 +364,15 @@ function PriceListContent({ initialTab }: { initialTab: TabId }) {
                 mulai order.
               </p>
             </div>
-            <button
+            <a
               id="pricelist-custom-cta"
-              type="button"
-              onClick={(e) =>
-                openExternalSafe(buildWhatsAppUrl("Custom Design"), e)
-              }
+              href={buildWhatsAppUrl("Custom Design")}
+              onClick={(e) => openWhatsAppDirect("Custom Design", e)}
               className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-display font-bold text-sm btn-primary shrink-0 cursor-pointer"
             >
               <MessageCircle className="w-4 h-4" />
               <span>Tanya via WhatsApp</span>
-            </button>
+            </a>
           </div>
         </div>
       </main>

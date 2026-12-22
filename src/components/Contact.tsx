@@ -7,7 +7,12 @@ import {
   MessageCircle,
   Music2,
 } from "lucide-react";
-import { STUDIO, buildWhatsAppUrl, openExternalSafe } from "@/lib/studio-data";
+import {
+  STUDIO,
+  buildWhatsAppUrl,
+  openExternalSafe,
+  openWhatsAppDirect,
+} from "@/lib/studio-data";
 
 function InstagramGlyph({ className = "w-5 h-5" }: { className?: string }) {
   return (
@@ -79,25 +84,25 @@ export default function Contact() {
             </p>
           </div>
 
-          <button
+          <a
             id="contact-primary-whatsapp"
-            type="button"
-            onClick={(e) => openExternalSafe(buildWhatsAppUrl(), e)}
+            href={buildWhatsAppUrl()}
+            onClick={(e) => openWhatsAppDirect(undefined, e)}
             className="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full font-display font-bold text-base btn-primary shrink-0 cursor-pointer"
           >
             <MessageCircle className="w-5 h-5" />
             <span>Chat WhatsApp</span>
             <ArrowUpRight className="w-5 h-5" />
-          </button>
+          </a>
         </div>
 
         {/* Contact Channel Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
           {/* WhatsApp */}
-          <button
+          <a
             id="contact-card-whatsapp"
-            type="button"
-            onClick={(e) => openExternalSafe(buildWhatsAppUrl(), e)}
+            href={buildWhatsAppUrl()}
+            onClick={(e) => openWhatsAppDirect(undefined, e)}
             className="group surface-card surface-card-hover rounded-2xl p-6 text-left flex flex-col justify-between min-h-[168px] cursor-pointer"
           >
             <div className="flex items-center justify-between">
@@ -115,7 +120,7 @@ export default function Contact() {
               </h3>
               <p className="text-sm text-stone mt-0.5">Chat sekarang</p>
             </div>
-          </button>
+          </a>
 
           {/* Instagram */}
           <button

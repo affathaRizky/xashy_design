@@ -61,7 +61,7 @@ export default function Navbar() {
             <BrandMark className="w-8 h-8 text-bone transition-transform duration-500 group-hover:rotate-90" />
             <span className="font-display font-extrabold text-base sm:text-lg tracking-[-0.03em] text-bone">
               XASHY<span className="text-stone group-hover:text-bone transition-colors">DESIGN</span>
-              <span className="text-vermilion">.</span>
+              <span className="text-ice">.</span>
             </span>
           </Link>
 
@@ -126,14 +126,14 @@ export default function Navbar() {
                 style={{ transitionDelay: isOpen ? `${idx * 65 + 80}ms` : "0ms" }}
               >
                 <div className="flex items-baseline gap-4">
-                  <span className="font-mono-tech text-xs text-vermilion">
+                  <span className="font-mono-tech text-xs text-ice">
                     {link.num}
                   </span>
-                  <span className="font-display font-bold text-3xl tracking-[-0.03em] text-bone group-hover:text-vermilion transition-colors">
+                  <span className="font-display font-bold text-3xl tracking-[-0.03em] text-bone group-hover:text-ice transition-colors">
                     {link.label}
                   </span>
                 </div>
-                <ArrowUpRight className="w-5 h-5 text-ash group-hover:text-vermilion transition-colors" />
+                <ArrowUpRight className="w-5 h-5 text-ash group-hover:text-ice transition-colors" />
               </Link>
             ))}
           </div>

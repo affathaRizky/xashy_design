@@ -24,7 +24,7 @@ export default function Hero() {
           </div>
           <div className="flex items-center gap-2 text-bone/90">
             <span className="relative flex w-2 h-2">
-              <span className="w-2 h-2 rounded-full bg-vermilion status-ring text-vermilion" />
+              <span className="w-2 h-2 rounded-full bg-ice status-ring text-ice" />
             </span>
             <span>Open for Commission</span>
           </div>
@@ -35,7 +35,7 @@ export default function Hero() {
           <div className="lg:col-span-8 min-w-0">
             <h1 className="font-display font-extrabold text-[clamp(2.7rem,7.8vw,6.4rem)] leading-[0.9] tracking-[-0.035em] text-bone select-none">
               <span className="block overflow-hidden pb-1 pr-2">
-                <span className="block hero-rise" style={{ animationDelay: "0.08s" }}>
+                <span className="block hero-rise text-chrome" style={{ animationDelay: "0.08s" }}>
                   XASHY
                 </span>
               </span>
@@ -45,7 +45,7 @@ export default function Hero() {
                   style={{ animationDelay: "0.18s" }}
                 >
                   <span className="text-stone/95">DESIGN</span>
-                  <span className="text-vermilion ml-0.5">.</span>
+                  <span className="text-ice ml-0.5">.</span>
                 </span>
               </span>
             </h1>
@@ -81,7 +81,7 @@ export default function Hero() {
                 onClick={(e) => openExternalSafe(STUDIO.catalogUrl, e)}
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-full text-sm font-medium btn-ghost cursor-pointer"
               >
-                <FolderOpen className="w-4 h-4 text-vermilion" />
+                <FolderOpen className="w-4 h-4 text-ice" />
                 <span>Katalog</span>
               </button>
             </div>
@@ -93,7 +93,7 @@ export default function Hero() {
                 onClick={(e) => openExternalSafe(STUDIO.testimonialsUrl, e)}
                 className="group inline-flex items-center gap-2 text-xs font-mono-tech uppercase tracking-[0.16em] text-stone hover:text-bone transition-colors cursor-pointer"
               >
-                <Star className="w-3.5 h-3.5 text-vermilion fill-vermilion" />
+                <Star className="w-3.5 h-3.5 text-ice fill-ice" />
                 <span>Lihat Testimoni Klien</span>
                 <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </button>
@@ -127,7 +127,7 @@ export default function Hero() {
                   <span className="font-mono-tech text-[11px] tracking-[0.18em] text-bone/90 bg-obsidian/70 backdrop-blur-md px-2.5 py-1 rounded-full border border-bone/15">
                     {item.index}
                   </span>
-                  <span className="w-8 h-8 rounded-full bg-obsidian/70 backdrop-blur-md border border-bone/15 flex items-center justify-center text-bone group-hover:bg-vermilion group-hover:text-obsidian group-hover:border-vermilion transition-colors duration-300">
+                  <span className="w-8 h-8 rounded-full bg-obsidian/70 backdrop-blur-md border border-bone/15 flex items-center justify-center text-bone group-hover:bg-ice group-hover:text-obsidian group-hover:border-ice transition-colors duration-300">
                     <ArrowUpRight className="w-4 h-4" />
                   </span>
                 </div>
@@ -138,7 +138,7 @@ export default function Hero() {
                   <p className="font-mono-tech text-[11px] uppercase tracking-[0.14em] text-ash">
                     {item.category}
                   </p>
-                  <h2 className="font-display font-bold text-lg text-bone tracking-[-0.02em] mt-0.5 group-hover:text-vermilion transition-colors">
+                  <h2 className="font-display font-bold text-lg text-bone tracking-[-0.02em] mt-0.5 group-hover:text-ice transition-colors">
                     {item.title}
                   </h2>
                 </div>

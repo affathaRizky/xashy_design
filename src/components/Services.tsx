@@ -29,7 +29,7 @@ export default function Services() {
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-14 border-b border-hairline">
           <div className="space-y-4">
-            <p className="font-mono-tech text-xs tracking-[0.22em] text-vermilion uppercase">
+            <p className="font-mono-tech text-xs tracking-[0.22em] text-ice uppercase">
               01 / Layanan Studio
             </p>
             <h2 className="font-display font-extrabold text-[clamp(2.2rem,5.5vw,4.4rem)] leading-[0.95] tracking-[-0.04em] text-bone">
@@ -53,7 +53,7 @@ export default function Services() {
             >
               <div>
                 <div className="flex items-center justify-between mb-8">
-                  <div className="w-11 h-11 rounded-xl bg-bone/[0.05] border border-hairline flex items-center justify-center text-bone group-hover:bg-vermilion group-hover:text-obsidian group-hover:border-vermilion transition-all duration-300">
+                  <div className="w-11 h-11 rounded-xl bg-bone/[0.05] border border-hairline flex items-center justify-center text-bone group-hover:bg-ice group-hover:text-obsidian group-hover:border-ice transition-all duration-300">
                     {SERVICE_ICONS[service.id]}
                   </div>
                   <div className="flex items-center gap-2 font-mono-tech text-[11px] uppercase tracking-[0.14em] text-ash">
@@ -63,7 +63,7 @@ export default function Services() {
                   </div>
                 </div>
 
-                <h3 className="font-display font-bold text-xl text-bone tracking-[-0.02em] mb-3 group-hover:text-vermilion transition-colors">
+                <h3 className="font-display font-bold text-xl text-bone tracking-[-0.02em] mb-3 group-hover:text-ice transition-colors">
                   {service.title}
                 </h3>
                 <p className="text-stone text-sm leading-relaxed">
@@ -82,7 +82,7 @@ export default function Services() {
                 </div>
                 <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-stone group-hover:text-bone transition-colors">
                   <span>Detail</span>
-                  <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 text-vermilion" />
+                  <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 text-ice" />
                 </span>
               </div>
             </Link>

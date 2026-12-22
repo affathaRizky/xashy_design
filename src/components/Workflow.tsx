@@ -10,7 +10,7 @@ export default function Workflow() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           {/* Left Sticky Title */}
           <div className="lg:col-span-4 space-y-4">
-            <p className="font-mono-tech text-xs tracking-[0.22em] text-vermilion uppercase">
+            <p className="font-mono-tech text-xs tracking-[0.22em] text-ice uppercase">
               02 / Alur Kerja
             </p>
             <h2 className="font-display font-extrabold text-[clamp(2rem,4.2vw,3.4rem)] leading-[0.98] tracking-[-0.04em] text-bone">
@@ -29,10 +29,10 @@ export default function Workflow() {
                 key={item.step}
                 className="relative pt-6 border-t border-hairline group"
               >
-                <span className="font-mono-tech text-xs text-vermilion tracking-[0.18em]">
+                <span className="font-mono-tech text-xs text-ice tracking-[0.18em]">
                   STEP {item.step}
                 </span>
-                <h3 className="font-display font-bold text-xl text-bone tracking-[-0.02em] mt-3 mb-2.5 group-hover:text-vermilion transition-colors">
+                <h3 className="font-display font-bold text-xl text-bone tracking-[-0.02em] mt-3 mb-2.5 group-hover:text-ice transition-colors">
                   {item.title}
                 </h3>
                 <p className="text-stone text-sm leading-relaxed">

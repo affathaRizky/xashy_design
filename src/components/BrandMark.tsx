@@ -5,7 +5,7 @@ interface BrandMarkProps {
 
 export default function BrandMark({
   className = "w-7 h-7",
-  accentColor = "#ff4d1c",
+  accentColor = "#7dd3fc",
 }: BrandMarkProps) {
   return (
     <svg
@@ -37,7 +37,7 @@ export default function BrandMark({
         strokeWidth="3.2"
         strokeLinecap="round"
       />
-      <circle cx="20" cy="20" r="2.2" fill="#0c0c0e" />
+      <circle cx="20" cy="20" r="2.2" fill="#090b0d" />
     </svg>
   );
 }

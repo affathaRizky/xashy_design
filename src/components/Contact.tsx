@@ -66,7 +66,7 @@ export default function Contact() {
         {/* Big Editorial Call To Action */}
         <div className="surface-card rounded-3xl p-8 sm:p-12 lg:p-16 mb-6 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
           <div className="space-y-5 max-w-2xl">
-            <p className="font-mono-tech text-xs tracking-[0.22em] text-vermilion uppercase">
+            <p className="font-mono-tech text-xs tracking-[0.22em] text-ice uppercase">
               03 / Hubungi Kami
             </p>
             <h2 className="font-display font-extrabold text-[clamp(2.2rem,5.8vw,4.6rem)] leading-[0.95] tracking-[-0.04em] text-bone">
@@ -101,10 +101,10 @@ export default function Contact() {
             className="group surface-card surface-card-hover rounded-2xl p-6 text-left flex flex-col justify-between min-h-[168px] cursor-pointer"
           >
             <div className="flex items-center justify-between">
-              <span className="w-10 h-10 rounded-xl bg-bone/[0.05] border border-hairline flex items-center justify-center text-bone group-hover:bg-vermilion group-hover:text-obsidian group-hover:border-vermilion transition-colors">
+              <span className="w-10 h-10 rounded-xl bg-bone/[0.05] border border-hairline flex items-center justify-center text-bone group-hover:bg-ice group-hover:text-obsidian group-hover:border-ice transition-colors">
                 <MessageCircle className="w-5 h-5" />
               </span>
-              <ArrowUpRight className="w-4 h-4 text-ash group-hover:text-vermilion transition-colors" />
+              <ArrowUpRight className="w-4 h-4 text-ash group-hover:text-ice transition-colors" />
             </div>
             <div className="pt-6">
               <p className="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-ash">
@@ -125,10 +125,10 @@ export default function Contact() {
             className="group surface-card surface-card-hover rounded-2xl p-6 text-left flex flex-col justify-between min-h-[168px] cursor-pointer"
           >
             <div className="flex items-center justify-between">
-              <span className="w-10 h-10 rounded-xl bg-bone/[0.05] border border-hairline flex items-center justify-center text-bone group-hover:bg-vermilion group-hover:text-obsidian group-hover:border-vermilion transition-colors">
+              <span className="w-10 h-10 rounded-xl bg-bone/[0.05] border border-hairline flex items-center justify-center text-bone group-hover:bg-ice group-hover:text-obsidian group-hover:border-ice transition-colors">
                 <InstagramGlyph className="w-5 h-5" />
               </span>
-              <ArrowUpRight className="w-4 h-4 text-ash group-hover:text-vermilion transition-colors" />
+              <ArrowUpRight className="w-4 h-4 text-ash group-hover:text-ice transition-colors" />
             </div>
             <div className="pt-6">
               <p className="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-ash">
@@ -149,10 +149,10 @@ export default function Contact() {
             className="group surface-card surface-card-hover rounded-2xl p-6 text-left flex flex-col justify-between min-h-[168px] cursor-pointer"
           >
             <div className="flex items-center justify-between">
-              <span className="w-10 h-10 rounded-xl bg-bone/[0.05] border border-hairline flex items-center justify-center text-bone group-hover:bg-vermilion group-hover:text-obsidian group-hover:border-vermilion transition-colors">
+              <span className="w-10 h-10 rounded-xl bg-bone/[0.05] border border-hairline flex items-center justify-center text-bone group-hover:bg-ice group-hover:text-obsidian group-hover:border-ice transition-colors">
                 <Music2 className="w-5 h-5" />
               </span>
-              <ArrowUpRight className="w-4 h-4 text-ash group-hover:text-vermilion transition-colors" />
+              <ArrowUpRight className="w-4 h-4 text-ash group-hover:text-ice transition-colors" />
             </div>
             <div className="pt-6">
               <p className="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-ash">

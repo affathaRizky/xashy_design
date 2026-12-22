@@ -21,6 +21,7 @@ export default function SplashScreen() {
   const [wordIndex, setWordIndex] = useState(0);
   const [cycleKey, setCycleKey] = useState(0);
   const rafRef = useRef<number | null>(null);
+  const barRef = useRef<HTMLDivElement | null>(null);
   const exitTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const doneTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -34,6 +35,9 @@ export default function SplashScreen() {
     clearTimers();
     hasPlayedOnce = true;
     setProgress(100);
+    if (barRef.current) {
+      barRef.current.style.transform = "scaleX(1)";
+    }
     setPhase("exiting");
     document.body.style.overflow = "";
     doneTimerRef.current = setTimeout(() => {
@@ -45,6 +49,9 @@ export default function SplashScreen() {
     clearTimers();
     setProgress(0);
     setWordIndex(0);
+    if (barRef.current) {
+      barRef.current.style.transform = "scaleX(0)";
+    }
     setPhase("visible");
     setCycleKey((k) => k + 1);
     document.body.style.overflow = "hidden";
@@ -58,28 +65,43 @@ export default function SplashScreen() {
       return;
     }
 
-    const duration = 2050;
+    const duration = 3600;
     const startTime = performance.now();
+    let lastValue = 0;
+    let lastWordIndex = 0;
 
     const tick = (now: number) => {
       const elapsed = now - startTime;
       const t = Math.min(elapsed / duration, 1);
-      // Smooth cubic ease-out
-      const eased = 1 - Math.pow(1 - t, 3);
-      const value = Math.round(eased * 100);
-      setProgress(value);
+      // Balanced linear + gentle sine ease-in-out so digits count
+      // smoothly 0, 1, 2, 3... up to 100 without rushing past early numbers
+      const sineEase = 0.5 - 0.5 * Math.cos(Math.PI * t);
+      const eased = 0.7 * t + 0.3 * sineEase;
+      const exactProgress = eased * 100;
+      const value = t >= 1 ? 100 : Math.floor(exactProgress);
 
-      if (t < 0.28) setWordIndex(0);
-      else if (t < 0.56) setWordIndex(1);
-      else if (t < 0.82) setWordIndex(2);
-      else setWordIndex(3);
+      if (barRef.current) {
+        barRef.current.style.transform = `scaleX(${eased})`;
+      }
+
+      if (value !== lastValue) {
+        lastValue = value;
+        setProgress(value);
+      }
+
+      const nextWordIndex =
+        exactProgress < 25 ? 0 : exactProgress < 50 ? 1 : exactProgress < 75 ? 2 : 3;
+      if (nextWordIndex !== lastWordIndex) {
+        lastWordIndex = nextWordIndex;
+        setWordIndex(nextWordIndex);
+      }
 
       if (t < 1) {
         rafRef.current = requestAnimationFrame(tick);
       } else {
         exitTimerRef.current = setTimeout(() => {
           triggerExit();
-        }, 280);
+        }, 450);
       }
     };
 
@@ -127,13 +149,13 @@ export default function SplashScreen() {
     >
       {/* Split Architectural Shutter Panels */}
       <div
-        className="absolute inset-x-0 top-0 h-1/2 bg-[#09090b] transition-transform duration-[850ms] ease-[cubic-bezier(0.76,0,0.24,1)]"
+        className="absolute inset-x-0 top-0 h-1/2 bg-[#060708] transition-transform duration-[850ms] ease-[cubic-bezier(0.76,0,0.24,1)]"
         style={{
           transform: isExiting ? "translateY(-102%)" : "translateY(0%)",
         }}
       />
       <div
-        className="absolute inset-x-0 bottom-0 h-1/2 bg-[#09090b] transition-transform duration-[850ms] ease-[cubic-bezier(0.76,0,0.24,1)]"
+        className="absolute inset-x-0 bottom-0 h-1/2 bg-[#060708] transition-transform duration-[850ms] ease-[cubic-bezier(0.76,0,0.24,1)]"
         style={{
           transform: isExiting ? "translateY(102%)" : "translateY(0%)",
         }}
@@ -141,7 +163,7 @@ export default function SplashScreen() {
 
       {/* Seam hairline accent that flashes open */}
       <div
-        className="absolute left-0 right-0 top-1/2 h-px bg-vermilion/80 -translate-y-1/2 transition-all duration-500 ease-out"
+        className="absolute left-0 right-0 top-1/2 h-px bg-ice/80 -translate-y-1/2 transition-all duration-500 ease-out"
         style={{
           transform: isExiting ? "scaleX(1)" : "scaleX(0)",
           opacity: isExiting ? 0 : 0.85,
@@ -157,7 +179,7 @@ export default function SplashScreen() {
         {/* Top Bar with Artboard Metadata & Skip Button */}
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3 font-mono-tech text-[11px] sm:text-xs tracking-[0.2em] text-stone uppercase">
-            <span className="inline-block w-2 h-2 rounded-full bg-vermilion" />
+            <span className="inline-block w-2 h-2 rounded-full bg-ice" />
             <span>XASHY / EST. 2026</span>
           </div>
           <button
@@ -195,26 +217,26 @@ export default function SplashScreen() {
                 width="72"
                 height="72"
                 rx="16"
-                fill="#141419"
-                stroke="#f4f1ea"
+                fill="#0f1317"
+                stroke="#edf2f6"
                 strokeOpacity="0.34"
                 strokeWidth="1.5"
               />
               <path
                 d="M22 22L58 58"
-                stroke="#f4f1ea"
+                stroke="#edf2f6"
                 strokeWidth="6.5"
                 strokeLinecap="round"
                 className="splash-stroke-1"
               />
               <path
                 d="M58 22L22 58"
-                stroke="#ff4d1c"
+                stroke="#7dd3fc"
                 strokeWidth="6.5"
                 strokeLinecap="round"
                 className="splash-stroke-2"
               />
-              <circle cx="40" cy="40" r="4" fill="#141419" />
+              <circle cx="40" cy="40" r="4" fill="#0f1317" />
             </svg>
           </div>
 
@@ -222,7 +244,7 @@ export default function SplashScreen() {
           <div className="text-center select-none">
             <div className="overflow-hidden leading-none">
               <p
-                className="splash-word-rise font-display font-extrabold text-[clamp(2.8rem,10vw,6.8rem)] tracking-[-0.04em] text-bone leading-[0.95]"
+                className="splash-word-rise font-display font-extrabold text-[clamp(2.8rem,10vw,6.8rem)] tracking-[-0.04em] text-chrome leading-[0.95]"
                 style={{ animationDelay: "0.28s" }}
               >
                 XASHY
@@ -234,7 +256,7 @@ export default function SplashScreen() {
                 style={{ animationDelay: "0.42s" }}
               >
                 <span className="text-stone/90">DESIGN</span>
-                <span className="text-vermilion ml-1">.</span>
+                <span className="text-ice ml-1">.</span>
               </p>
             </div>
           </div>
@@ -261,15 +283,16 @@ export default function SplashScreen() {
             </p>
             <div className="font-display font-bold text-3xl sm:text-5xl tracking-[-0.04em] text-bone leading-none tabular-nums">
               {String(progress).padStart(3, "0")}
-              <span className="text-vermilion text-lg sm:text-2xl ml-0.5">%</span>
+              <span className="text-ice text-lg sm:text-2xl ml-0.5">%</span>
             </div>
           </div>
 
           {/* Progress Rail */}
           <div className="relative h-[2px] w-full bg-bone/10 overflow-hidden rounded-full">
             <div
-              className="absolute inset-y-0 left-0 bg-vermilion transition-[width] duration-100 ease-linear"
-              style={{ width: `${progress}%` }}
+              ref={barRef}
+              className="absolute inset-0 bg-ice origin-left will-change-transform"
+              style={{ transform: "scaleX(0)" }}
             />
           </div>
         </div>

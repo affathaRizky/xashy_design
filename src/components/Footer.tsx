@@ -11,7 +11,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="relative bg-[#09090b] border-t border-hairline overflow-hidden">
+    <footer className="relative bg-[#060708] border-t border-hairline overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 pt-16 sm:pt-20 pb-10">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pb-14 border-b border-hairline">
           {/* Brand Column */}
@@ -20,7 +20,7 @@ export default function Footer() {
               <BrandMark className="w-8 h-8 text-bone transition-transform duration-500 group-hover:rotate-90" />
               <span className="font-display font-extrabold text-xl tracking-[-0.03em] text-bone">
                 XASHY<span className="text-stone">DESIGN</span>
-                <span className="text-vermilion">.</span>
+                <span className="text-ice">.</span>
               </span>
             </Link>
             <p className="text-stone text-sm sm:text-base max-w-sm leading-relaxed">
@@ -81,11 +81,11 @@ export default function Footer() {
             </h3>
             <ul className="space-y-3 text-sm text-stone">
               <li className="flex items-center gap-2.5">
-                <MapPin className="w-4 h-4 text-vermilion shrink-0" />
+                <MapPin className="w-4 h-4 text-ice shrink-0" />
                 <span>{STUDIO.location}</span>
               </li>
               <li className="flex items-center gap-2.5">
-                <Mail className="w-4 h-4 text-vermilion shrink-0" />
+                <Mail className="w-4 h-4 text-ice shrink-0" />
                 <a
                   href={`mailto:${STUDIO.email}`}
                   className="hover:text-bone transition-colors"
@@ -108,7 +108,7 @@ export default function Footer() {
               id="footer-replay-splash"
               type="button"
               onClick={handleReplaySplash}
-              className="inline-flex items-center gap-1.5 text-stone hover:text-vermilion transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-stone hover:text-ice transition-colors cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Putar Intro</span>

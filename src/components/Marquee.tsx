@@ -22,7 +22,7 @@ export default function Marquee() {
             <span className="font-display font-bold text-sm sm:text-base tracking-[0.06em] uppercase text-bone/80 px-6">
               {label}
             </span>
-            <span className="w-1.5 h-1.5 rounded-full bg-vermilion" />
+            <span className="w-1.5 h-1.5 rounded-full bg-ice" />
           </div>
         ))}
       </div>

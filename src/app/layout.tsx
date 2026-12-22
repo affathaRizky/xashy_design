@@ -27,7 +27,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: "#0c0c0e",
+  themeColor: "#090b0d",
 };
 
 export const metadata: Metadata = {
@@ -75,7 +75,7 @@ export default function RootLayout({
       lang="id"
       className={`${syne.variable} ${jakarta.variable} ${jetbrains.variable}`}
     >
-      <body className="studio-grain bg-obsidian text-bone font-sans antialiased selection:bg-vermilion selection:text-obsidian min-h-screen">
+      <body className="studio-grain bg-obsidian text-bone font-sans antialiased selection:bg-ice selection:text-obsidian min-h-screen">
         {children}
       </body>
     </html>

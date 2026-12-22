@@ -18,7 +18,7 @@ export default function InstagramRedirect() {
       <div className="studio-ambient absolute inset-0 pointer-events-none" />
 
       <div className="relative z-10 max-w-sm w-full surface-card rounded-3xl p-8">
-        <div className="w-12 h-12 rounded-2xl bg-bone/[0.06] border border-hairline flex items-center justify-center mx-auto mb-5 text-vermilion">
+        <div className="w-12 h-12 rounded-2xl bg-bone/[0.06] border border-hairline flex items-center justify-center mx-auto mb-5 text-ice">
           <svg
             viewBox="0 0 24 24"
             fill="none"

@@ -65,12 +65,12 @@ function PriceListContent({ initialTab }: { initialTab: TabId }) {
 
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 border-b border-hairline">
               <div className="space-y-4">
-                <p className="font-mono-tech text-xs tracking-[0.22em] text-vermilion uppercase">
+                <p className="font-mono-tech text-xs tracking-[0.22em] text-ice uppercase">
                   XashyDesign / Pricelist 2026
                 </p>
                 <h1 className="font-display font-extrabold text-[clamp(2.5rem,6.5vw,5.2rem)] leading-[0.92] tracking-[-0.045em] text-bone">
                   Daftar Harga
-                  <span className="text-vermilion">.</span>
+                  <span className="text-ice">.</span>
                 </h1>
               </div>
 
@@ -133,7 +133,7 @@ function PriceListContent({ initialTab }: { initialTab: TabId }) {
                     key={tier.id}
                     className={`relative rounded-3xl p-7 sm:p-8 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1 ${
                       tier.highlighted
-                        ? "bg-obsidian-elevated border border-vermilion/60 shadow-[0_24px_60px_-24px_rgba(255,77,28,0.28)]"
+                        ? "bg-obsidian-elevated border border-ice/55 shadow-[0_24px_60px_-24px_rgba(125,211,252,0.26)]"
                         : "surface-card"
                     }`}
                   >
@@ -146,7 +146,7 @@ function PriceListContent({ initialTab }: { initialTab: TabId }) {
                           <span
                             className={`font-mono-tech text-[10px] uppercase tracking-[0.1em] px-2.5 py-1 rounded-full whitespace-nowrap shrink-0 ${
                               tier.highlighted
-                                ? "bg-vermilion text-obsidian font-semibold"
+                                ? "bg-ice text-obsidian font-semibold"
                                 : "bg-bone/[0.07] text-stone border border-hairline"
                             }`}
                           >
@@ -174,7 +174,7 @@ function PriceListContent({ initialTab }: { initialTab: TabId }) {
                             <span
                               className={`mt-0.5 w-5 h-5 rounded-full flex items-center justify-center shrink-0 ${
                                 tier.highlighted
-                                  ? "bg-vermilion/20 text-vermilion"
+                                  ? "bg-ice/20 text-ice"
                                   : "bg-bone/[0.07] text-bone"
                               }`}
                             >
@@ -230,7 +230,7 @@ function PriceListContent({ initialTab }: { initialTab: TabId }) {
                       key={style}
                       className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-bone/[0.04] border border-hairline text-xs text-stone"
                     >
-                      <Sparkles className="w-3 h-3 text-vermilion" />
+                      <Sparkles className="w-3 h-3 text-ice" />
                       {style}
                     </span>
                   ))}
@@ -244,7 +244,7 @@ function PriceListContent({ initialTab }: { initialTab: TabId }) {
                     className="surface-card surface-card-hover rounded-3xl p-7 sm:p-8 flex flex-col justify-between gap-6"
                   >
                     <div>
-                      <span className="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-vermilion">
+                      <span className="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-ice">
                         Paket {item.variant}
                       </span>
                       <h3 className="font-display font-bold text-2xl text-bone tracking-[-0.02em] mt-2 mb-3">
@@ -280,7 +280,7 @@ function PriceListContent({ initialTab }: { initialTab: TabId }) {
 
               {/* Helpful Info Note */}
               <div className="mt-6 rounded-2xl border border-hairline bg-bone/[0.03] p-5 sm:p-6 flex flex-col sm:flex-row gap-4 text-sm text-stone">
-                <Info className="w-5 h-5 text-vermilion shrink-0 mt-0.5" />
+                <Info className="w-5 h-5 text-ice shrink-0 mt-0.5" />
                 <div className="space-y-1.5 leading-relaxed">
                   <p>
                     Karakter dapat dibuat dari foto yang kamu kirimkan atau
@@ -322,10 +322,10 @@ function PriceListContent({ initialTab }: { initialTab: TabId }) {
                         {String(idx + 1).padStart(2, "0")}
                       </span>
                       <div className="space-y-1.5">
-                        <h3 className="font-display font-bold text-xl sm:text-2xl text-bone tracking-[-0.02em] group-hover:text-vermilion transition-colors">
+                        <h3 className="font-display font-bold text-xl sm:text-2xl text-bone tracking-[-0.02em] group-hover:text-ice transition-colors">
                           {item.title}
                         </h3>
-                        <p className="font-mono-tech text-[11px] uppercase tracking-[0.14em] text-vermilion/90">
+                        <p className="font-mono-tech text-[11px] uppercase tracking-[0.14em] text-ice/90">
                           {item.subtitle}
                         </p>
                         <p className="text-stone text-sm leading-relaxed max-w-xl">
@@ -347,7 +347,7 @@ function PriceListContent({ initialTab }: { initialTab: TabId }) {
                         onClick={(e) =>
                           openExternalSafe(buildWhatsAppUrl(item.orderName), e)
                         }
-                        className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full font-display font-bold text-xs uppercase tracking-wider btn-ghost group-hover:bg-vermilion group-hover:text-obsidian group-hover:border-vermilion transition-all cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full font-display font-bold text-xs uppercase tracking-wider btn-ghost group-hover:bg-ice group-hover:text-obsidian group-hover:border-ice transition-all cursor-pointer"
                       >
                         <span>Order</span>
                         <ArrowUpRight className="w-4 h-4" />
@@ -401,7 +401,7 @@ export default function PriceListPage() {
     <Suspense
       fallback={
         <div className="min-h-screen bg-obsidian flex items-center justify-center">
-          <div className="w-8 h-8 rounded-full border-2 border-bone/15 border-t-vermilion animate-spin" />
+          <div className="w-8 h-8 rounded-full border-2 border-bone/15 border-t-ice animate-spin" />
         </div>
       }
     >

@@ -17,7 +17,7 @@ function RedirectContent() {
       <div className="studio-ambient absolute inset-0 pointer-events-none" />
 
       <div className="relative z-10 max-w-md w-full surface-card rounded-3xl p-8 sm:p-10">
-        <div className="w-14 h-14 bg-vermilion/15 border border-vermilion/30 rounded-2xl flex items-center justify-center mx-auto mb-6 text-vermilion">
+        <div className="w-14 h-14 bg-ice/15 border border-ice/30 rounded-2xl flex items-center justify-center mx-auto mb-6 text-ice">
           <MessageCircle className="w-7 h-7" />
         </div>
 
@@ -43,7 +43,7 @@ function RedirectContent() {
         </a>
 
         <div className="bg-bone/[0.04] border border-hairline rounded-2xl p-4 text-left flex items-start gap-3">
-          <Info className="w-4 h-4 text-vermilion shrink-0 mt-0.5" />
+          <Info className="w-4 h-4 text-ice shrink-0 mt-0.5" />
           <div className="text-xs leading-relaxed text-stone">
             <p className="font-semibold text-bone mb-1">
               Tips untuk pengguna TikTok
@@ -73,7 +73,7 @@ export default function WhatsAppRedirect() {
     <Suspense
       fallback={
         <div className="min-h-screen bg-obsidian flex items-center justify-center">
-          <div className="w-8 h-8 rounded-full border-2 border-bone/15 border-t-vermilion animate-spin" />
+          <div className="w-8 h-8 rounded-full border-2 border-bone/15 border-t-ice animate-spin" />
         </div>
       }
     >

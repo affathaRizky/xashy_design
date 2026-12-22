@@ -18,22 +18,11 @@ export const STUDIO = {
   creditLabel: "Build with ♥ By Xashy Husbando",
 } as const;
 
-export function buildWhatsAppLinks(projectName?: string) {
+export function buildWhatsAppUrl(projectName?: string): string {
   const message = projectName
     ? `Halo Min, mau order project ${projectName} dong!`
     : "Halo Min, mau order dong!";
-  const encodedText = encodeURIComponent(message);
-  const phone = STUDIO.whatsappNumber;
-  const webUrl = `https://wa.me/${phone}?text=${encodedText}`;
-  const apiUrl = `https://api.whatsapp.com/send?phone=${phone}&text=${encodedText}`;
-  const schemeUrl = `whatsapp://send?phone=${phone}&text=${encodedText}`;
-  const androidIntentUrl = `intent://send?phone=${phone}&text=${encodedText}#Intent;scheme=whatsapp;S.browser_fallback_url=${encodeURIComponent(apiUrl)};end`;
-
-  return { webUrl, apiUrl, schemeUrl, androidIntentUrl };
-}
-
-export function buildWhatsAppUrl(projectName?: string): string {
-  return buildWhatsAppLinks(projectName).webUrl;
+  return `https://wa.me/${STUDIO.whatsappNumber}?text=${encodeURIComponent(message)}`;
 }
 
 export function openWhatsAppDirect(
@@ -43,46 +32,18 @@ export function openWhatsAppDirect(
   if (e) e.preventDefault();
   if (typeof window === "undefined") return;
 
-  const { webUrl, apiUrl, schemeUrl, androidIntentUrl } =
-    buildWhatsAppLinks(projectName);
+  const url = buildWhatsAppUrl(projectName);
   const ua = navigator.userAgent || "";
-  const isAndroid = /android/i.test(ua);
-  const isIOS =
-    /iPhone|iPad|iPod/i.test(ua) ||
+  const isMobile =
+    /android|iPhone|iPad|iPod/i.test(ua) ||
     (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 
-  if (isAndroid) {
-    // Handles both WhatsApp & WhatsApp Business without locking to one package,
-    // and falls back directly to api.whatsapp.com if neither is installed.
-    window.location.href = androidIntentUrl;
+  if (isMobile) {
+    window.location.href = url;
     return;
   }
 
-  if (isIOS) {
-    let fallbackTimer = 0;
-    const cleanup = () => {
-      window.clearTimeout(fallbackTimer);
-      window.removeEventListener("visibilitychange", onHide);
-      window.removeEventListener("pagehide", cleanup);
-    };
-    const onHide = () => {
-      if (document.hidden) cleanup();
-    };
-    window.addEventListener("visibilitychange", onHide);
-    window.addEventListener("pagehide", cleanup);
-
-    fallbackTimer = window.setTimeout(() => {
-      cleanup();
-      if (!document.hidden) {
-        window.location.href = apiUrl;
-      }
-    }, 1800);
-
-    window.location.href = schemeUrl;
-    return;
-  }
-
-  window.open(webUrl, "_blank", "noopener,noreferrer");
+  window.open(url, "_blank", "noopener,noreferrer");
 }
 
 export function openExternalSafe(url: string, e?: React.MouseEvent): void {

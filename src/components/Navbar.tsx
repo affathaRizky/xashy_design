@@ -1,130 +1,162 @@
-'use client';
+"use client";
 
-import { useState, useEffect } from 'react';
-import Link from 'next/link';
+import { useState, useEffect } from "react";
+import Link from "next/link";
+import { ArrowUpRight, Menu, X } from "lucide-react";
+import BrandMark from "./BrandMark";
+import { STUDIO, buildWhatsAppUrl, openExternalSafe } from "@/lib/studio-data";
+
+const NAV_LINKS = [
+  { num: "01", label: "Home", href: "/#home" },
+  { num: "02", label: "Layanan", href: "/#services" },
+  { num: "03", label: "Pricelist", href: "/pricelist" },
+  { num: "04", label: "Kontak", href: "/#contact" },
+];
 
 export default function Navbar() {
-    const [isOpen, setIsOpen] = useState(false);
-    const [scrolled, setScrolled] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
-    // Handle scroll effect
-    useEffect(() => {
-        const handleScroll = () => {
-            setScrolled(window.scrollY > 50);
-        };
-        window.addEventListener('scroll', handleScroll);
-        return () => window.removeEventListener('scroll', handleScroll);
-    }, []);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 36);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
-    // Close menu saat klik link
-    const handleLinkClick = () => {
-        setIsOpen(false);
+  useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
     };
+  }, [isOpen]);
 
-    // Close menu saat klik di luar
-    useEffect(() => {
-        if (isOpen) {
-            document.body.style.overflow = 'hidden';
-        } else {
-            document.body.style.overflow = 'unset';
-        }
-        return () => {
-            document.body.style.overflow = 'unset';
-        };
-    }, [isOpen]);
+  return (
+    <>
+      <header
+        className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${
+          scrolled
+            ? "py-3 px-4 sm:px-6"
+            : "py-5 px-4 sm:px-8"
+        }`}
+      >
+        <nav
+          aria-label="Navigasi utama"
+          className={`mx-auto max-w-7xl flex items-center justify-between transition-all duration-500 rounded-full ${
+            scrolled
+              ? "px-4 sm:px-6 py-2.5 bg-obsidian/95 backdrop-blur-2xl border border-hairline-strong/60 shadow-[0_18px_40px_-16px_rgba(0,0,0,0.9)]"
+              : "px-1 py-1 bg-transparent border border-transparent"
+          }`}
+        >
+          {/* Brand Logo */}
+          <Link
+            href="/"
+            id="nav-brand-logo"
+            className="flex items-center gap-2.5 group shrink-0"
+          >
+            <BrandMark className="w-8 h-8 text-bone transition-transform duration-500 group-hover:rotate-90" />
+            <span className="font-display font-extrabold text-base sm:text-lg tracking-[-0.03em] text-bone">
+              XASHY<span className="text-stone group-hover:text-bone transition-colors">DESIGN</span>
+              <span className="text-vermilion">.</span>
+            </span>
+          </Link>
 
-    const navLinks = [
-        { label: 'Home', href: '/' },
-        { label: 'Services', href: '#services' },
-        { label: 'Price List', href: '/pricelist' },
-        { label: 'Contact', href: '#contact' },
-    ];
+          {/* Desktop Navigation */}
+          <div className="hidden md:flex items-center gap-1 rounded-full bg-bone/[0.03] border border-hairline px-2 py-1.5 backdrop-blur-md">
+            {NAV_LINKS.map((link) => (
+              <Link
+                key={link.label}
+                href={link.href}
+                className="px-4 py-1.5 text-sm font-medium text-stone hover:text-bone hover:bg-bone/[0.07] rounded-full transition-all duration-200"
+              >
+                {link.label}
+              </Link>
+            ))}
+          </div>
 
-    return (
-        <nav className={`fixed top-0 w-full z-50 transition-all duration-500 ${scrolled
-                ? 'bg-metal-dark/95 backdrop-blur-lg border-b border-electric-blue/20 shadow-[0_0_20px_rgba(0,212,255,0.1)]'
-                : 'bg-transparent'
-            }`}>
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="flex items-center justify-between h-20">
-
-                    {/* Logo */}
-                    <Link href="/" className="font-orbitron text-2xl font-black tracking-wider group">
-                        <span className="metallic-text electric-glow-text text-3xl">X</span>
-                        <span className="text-white group-hover:text-electric-blue transition-colors">ASHY</span>
-                        <span className="metallic-text electric-glow-text">DESIGN</span>
-                    </Link>
-
-                    {/* Desktop Navigation */}
-                    <div className="hidden md:flex space-x-10">
-                        {navLinks.map((link) => (
-                            <Link
-                                key={link.label}
-                                href={link.href}
-                                className="relative text-gray-300 hover:text-electric-blue font-rajdhani font-semibold text-lg transition-all group py-2"
-                            >
-                                {link.label}
-                                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-electric-blue transition-all group-hover:w-full"></span>
-                            </Link>
-                        ))}
-                    </div>
-
-                    {/* Mobile Menu Button */}
-                    <button
-                        onClick={() => setIsOpen(!isOpen)}
-                        className="md:hidden flex flex-col justify-center items-center w-10 h-10 rounded-sm border border-gray-700/50 bg-metal-gray/30 hover:border-electric-blue/50 transition-all duration-300 focus:outline-none"
-                        aria-label="Toggle menu"
-                    >
-                        <span className={`block w-6 h-0.5 bg-electric-blue transition-all duration-300 ${isOpen ? 'rotate-45 translate-y-1.5' : '-translate-y-1'}`}></span>
-                        <span className={`block w-6 h-0.5 bg-electric-blue transition-all duration-300 ${isOpen ? 'opacity-0' : 'opacity-100'}`}></span>
-                        <span className={`block w-6 h-0.5 bg-electric-blue transition-all duration-300 ${isOpen ? '-rotate-45 -translate-y-1.5' : 'translate-y-1'}`}></span>
-                    </button>
-                </div>
-            </div>
-
-            {/* Mobile Menu Dropdown */}
-            <div
-                className={`md:hidden fixed inset-0 top-20 bg-metal-dark/98 backdrop-blur-xl transition-all duration-500 ${isOpen
-                        ? 'opacity-100 visible translate-y-0'
-                        : 'opacity-0 invisible -translate-y-4'
-                    }`}
+          {/* Desktop CTA + Mobile Toggle */}
+          <div className="flex items-center gap-2.5">
+            <button
+              id="nav-order-cta"
+              type="button"
+              onClick={(e) => openExternalSafe(buildWhatsAppUrl(), e)}
+              className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-semibold btn-ivory cursor-pointer"
             >
-                {/* Background glow effect */}
-                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[400px] h-[400px] bg-electric-blue/5 rounded-full blur-[100px]"></div>
+              <span>Mulai Order</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </button>
 
-                <div className="relative z-10 flex flex-col items-center justify-start py-12 px-6 h-full">
-                    <div className="flex flex-col items-center space-y-8 w-full max-w-sm">
-                        {navLinks.map((link, index) => (
-                            <Link
-                                key={link.label}
-                                href={link.href}
-                                onClick={handleLinkClick}
-                                className={`w-full text-center py-4 text-2xl font-orbitron font-bold text-white hover:text-electric-blue transition-all duration-300 border-b border-gray-800/50 hover:border-electric-blue/30 ${isOpen ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
-                                    }`}
-                                style={{ transitionDelay: isOpen ? `${index * 75}ms` : '0ms' }}
-                            >
-                                {link.label}
-                            </Link>
-                        ))}
-
-                        {/* CTA Button Mobile */}
-                        <Link
-                            href="https://wa.me/6283171099307?text=Halo%20Min%2C%20mau%20order%20dong%21"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            onClick={handleLinkClick}
-                            className={`w-full mt-8 py-4 bg-electric-blue text-metal-dark font-orbitron font-bold text-lg rounded-sm hover:bg-electric-cyan hover:shadow-[0_0_20px_rgba(0,212,255,0.4)] transition-all duration-300 text-center ${isOpen ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
-                                }`}
-                            style={{ transitionDelay: isOpen ? `${navLinks.length * 75}ms` : '0ms' }}
-                        >
-                            HIRE US
-                        </Link>
-                    </div>
-
-                    {/* Decorative bottom line */}
-                    <div className="absolute bottom-8 left-1/2 -translate-x-1/2 w-24 h-px bg-gradient-to-r from-transparent via-electric-blue/50 to-transparent"></div>
-                </div>
-            </div>
+            <button
+              id="nav-mobile-toggle"
+              type="button"
+              onClick={() => setIsOpen((prev) => !prev)}
+              aria-label={isOpen ? "Tutup menu" : "Buka menu"}
+              aria-expanded={isOpen}
+              className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-hairline bg-obsidian-card/80 text-bone hover:border-hairline-strong transition-colors cursor-pointer"
+            >
+              {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
+          </div>
         </nav>
-    );
+      </header>
+
+      {/* Fullscreen Editorial Mobile Drawer */}
+      <div
+        className={`md:hidden fixed inset-0 z-40 bg-obsidian transition-all duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] ${
+          isOpen
+            ? "opacity-100 visible pointer-events-auto"
+            : "opacity-0 invisible pointer-events-none"
+        }`}
+      >
+        <div className="studio-ambient absolute inset-0 pointer-events-none" />
+        <div className="relative z-10 flex flex-col justify-between h-full px-6 pt-28 pb-10">
+          <div className="flex flex-col divide-y divide-hairline border-y border-hairline">
+            {NAV_LINKS.map((link, idx) => (
+              <Link
+                key={link.label}
+                href={link.href}
+                onClick={() => setIsOpen(false)}
+                className={`group flex items-baseline justify-between py-5 transition-all duration-500 ${
+                  isOpen ? "translate-y-0 opacity-100" : "translate-y-5 opacity-0"
+                }`}
+                style={{ transitionDelay: isOpen ? `${idx * 65 + 80}ms` : "0ms" }}
+              >
+                <div className="flex items-baseline gap-4">
+                  <span className="font-mono-tech text-xs text-vermilion">
+                    {link.num}
+                  </span>
+                  <span className="font-display font-bold text-3xl tracking-[-0.03em] text-bone group-hover:text-vermilion transition-colors">
+                    {link.label}
+                  </span>
+                </div>
+                <ArrowUpRight className="w-5 h-5 text-ash group-hover:text-vermilion transition-colors" />
+              </Link>
+            ))}
+          </div>
+
+          <div className="space-y-5">
+            <button
+              type="button"
+              onClick={(e) => {
+                setIsOpen(false);
+                openExternalSafe(buildWhatsAppUrl(), e);
+              }}
+              className="w-full py-4 rounded-full font-display font-bold text-base btn-primary flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <span>Chat via WhatsApp</span>
+              <ArrowUpRight className="w-5 h-5" />
+            </button>
+            <div className="flex items-center justify-between text-xs font-mono-tech text-stone">
+              <span>{STUDIO.location}</span>
+              <span>{STUDIO.instagramHandle}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </>
+  );
 }

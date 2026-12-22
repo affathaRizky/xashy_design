@@ -1,38 +1,54 @@
 import type { Metadata, Viewport } from "next";
-import { Orbitron, Rajdhani } from "next/font/google";
+import { Syne, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
-const orbitron = Orbitron({
+const syne = Syne({
   subsets: ["latin"],
-  variable: "--font-orbitron",
+  weight: ["600", "700", "800"],
+  variable: "--font-syne",
   display: "swap",
 });
 
-const rajdhani = Rajdhani({
-  weight: ["300", "400", "500", "600", "700"],
+const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  variable: "--font-rajdhani",
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-jakarta",
   display: "swap",
 });
 
-// 1. Konfigurasi Viewport khusus untuk mobile & in-app browser
+const jetbrains = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-jetbrains",
+  display: "swap",
+});
+
 export const viewport: Viewport = {
-  width: 'device-width',
+  width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
-  themeColor: '#0a0a0a', // Sesuai warna bg-metal-dark
+  maximumScale: 5,
+  themeColor: "#0c0c0e",
 };
 
 export const metadata: Metadata = {
-  title: "XashyDesign",
-  description: "Creative design studio specializing in futuristic digital experiences, overlay livestream, karakter animasi, dan desain grafis profesional.",
-  keywords: ["design grafis", "overlay livestream", "karakter animasi", "desain logo", "XashyDesign"],
-  authors: [{ name: "Xashy Hsuband" }],
+  title: "XashyDesign — Creative Design Studio",
+  description:
+    "Studio jasa desain grafis modern untuk overlay livestream, karakter animasi, logo, sosial media, stream branding, dan CV profesional.",
+  keywords: [
+    "jasa desain grafis",
+    "overlay livestream",
+    "karakter animasi",
+    "desain logo",
+    "social media design",
+    "desain cv",
+    "XashyDesign",
+  ],
+  authors: [{ name: "XashyDesign" }],
   creator: "XashyDesign",
   openGraph: {
-    title: "XashyDesign",
-    description: "Creative design studio specializing in futuristic digital experiences",
+    title: "XashyDesign — Creative Design Studio",
+    description:
+      "Good Design, Good Impact! Jasa overlay livestream, karakter animasi, logo, dan konten sosial media profesional.",
     url: "https://xashydesign.vercel.app",
     siteName: "XashyDesign",
     locale: "id_ID",
@@ -40,12 +56,12 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "XashyDesign | Futuristic Design Studio",
-    description: "Creative design studio specializing in futuristic digital experiences",
+    title: "XashyDesign — Creative Design Studio",
+    description:
+      "Good Design, Good Impact! Jasa overlay livestream, karakter animasi, logo, dan konten sosial media profesional.",
   },
-  // 2. Mencegah iOS/TikTok auto-detect nomor HP jadi link yang merusak layout
   other: {
-    'format-detection': 'telephone=no, date=no, address=no, email=no',
+    "format-detection": "telephone=no, date=no, address=no, email=no",
   },
 };
 
@@ -55,8 +71,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id" className="dark">
-      <body className={`${orbitron.variable} ${rajdhani.variable} font-rajdhani bg-metal-dark text-white antialiased selection:bg-electric-blue selection:text-metal-dark`}>
+    <html
+      lang="id"
+      className={`${syne.variable} ${jakarta.variable} ${jetbrains.variable}`}
+    >
+      <body className="studio-grain bg-obsidian text-bone font-sans antialiased selection:bg-vermilion selection:text-obsidian min-h-screen">
         {children}
       </body>
     </html>

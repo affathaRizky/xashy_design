@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, FolderOpen, Star } from "lucide-react";
 import { SHOWCASE_ITEMS, STUDIO, openExternalSafe } from "@/lib/studio-data";
+import ShowcaseCarousel from "./ShowcaseCarousel";
 
 export default function Hero() {
   return (
@@ -107,33 +108,48 @@ export default function Hero() {
           style={{ animationDelay: "0.38s" }}
         >
           {SHOWCASE_ITEMS.map((item, idx) => (
-            <Link
+            <article
               key={item.index}
-              href={item.href}
               id={`showcase-card-${item.index}`}
               className="group surface-card surface-card-hover rounded-2xl overflow-hidden flex flex-col"
             >
-              <div className="relative aspect-[4/3] w-full overflow-hidden bg-obsidian-soft">
-                <Image
-                  src={item.image}
+              {item.images && item.images.length > 1 ? (
+                <ShowcaseCarousel
+                  images={item.images}
                   alt={item.alt}
-                  fill
+                  href={item.href}
+                  indexLabel={item.index}
                   priority={idx === 0}
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                  className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-obsidian/85 via-obsidian/15 to-transparent" />
-                <div className="absolute top-4 left-4 right-4 flex items-center justify-between">
-                  <span className="font-mono-tech text-[11px] tracking-[0.18em] text-bone/90 bg-obsidian/70 backdrop-blur-md px-2.5 py-1 rounded-full border border-bone/15">
-                    {item.index}
-                  </span>
-                  <span className="w-8 h-8 rounded-full bg-obsidian/70 backdrop-blur-md border border-bone/15 flex items-center justify-center text-bone group-hover:bg-ice group-hover:text-obsidian group-hover:border-ice transition-colors duration-300">
-                    <ArrowUpRight className="w-4 h-4" />
-                  </span>
-                </div>
-              </div>
+              ) : (
+                <Link
+                  href={item.href}
+                  className="block relative aspect-[4/3] w-full overflow-hidden bg-obsidian-soft"
+                >
+                  <Image
+                    src={item.image}
+                    alt={item.alt}
+                    fill
+                    priority={idx === 0}
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-obsidian/85 via-obsidian/15 to-transparent" />
+                  <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between">
+                    <span className="font-mono-tech text-[11px] tracking-[0.18em] text-bone/90 bg-obsidian/70 backdrop-blur-md px-2.5 py-1 rounded-full border border-bone/15">
+                      {item.index}
+                    </span>
+                    <span className="w-8 h-8 rounded-full bg-obsidian/70 backdrop-blur-md border border-bone/15 flex items-center justify-center text-bone group-hover:bg-ice group-hover:text-obsidian group-hover:border-ice transition-colors duration-300">
+                      <ArrowUpRight className="w-4 h-4" />
+                    </span>
+                  </div>
+                </Link>
+              )}
 
-              <div className="px-5 py-4 flex items-center justify-between gap-4">
+              <Link
+                href={item.href}
+                className="px-5 py-4 flex items-center justify-between gap-4"
+              >
                 <div>
                   <p className="font-mono-tech text-[11px] uppercase tracking-[0.14em] text-ash">
                     {item.category}
@@ -145,8 +161,8 @@ export default function Hero() {
                 <span className="text-xs font-medium text-stone group-hover:text-bone transition-colors shrink-0">
                   Cek harga
                 </span>
-              </div>
-            </Link>
+              </Link>
+            </article>
           ))}
         </div>
       </div>

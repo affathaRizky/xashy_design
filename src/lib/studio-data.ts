@@ -56,6 +56,7 @@ export type ShowcaseItem = {
   title: string;
   category: string;
   image: string;
+  images?: string[];
   alt: string;
   href: string;
 };
@@ -65,15 +66,26 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
     index: "01",
     title: "Overlay Live Stream",
     category: "Broadcast Visual",
-    image: "/images/showcase-overlay.jpg",
-    alt: "Showcase desain overlay livestream modern XashyDesign",
+    image: "/images/showcase-overlay-1.jpeg",
+    images: [
+      "/images/showcase-overlay-1.jpeg",
+      "/images/showcase-overlay-2.jpeg",
+      "/images/showcase-overlay-3.jpeg",
+      "/images/showcase-overlay-4.jpeg",
+      "/images/showcase-overlay-5.jpeg",
+    ],
+    alt: "Showcase desain overlay livestream XashyDesign",
     href: "/pricelist?tab=overlay",
   },
   {
     index: "02",
     title: "Karakter Animasi",
     category: "Mascot & Motion",
-    image: "/images/showcase-character.jpg",
+    image: "/images/showcase-character-1.jpeg",
+    images: [
+      "/images/showcase-character-1.jpeg",
+      "/images/showcase-character-2.jpeg",     
+    ],
     alt: "Showcase ilustrasi karakter animasi chibi XashyDesign",
     href: "/pricelist?tab=karakter",
   },
@@ -81,8 +93,12 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
     index: "03",
     title: "Logo & Brand System",
     category: "Identity & Social",
-    image: "/images/showcase-branding.jpg",
-    alt: "Showcase identitas brand, logo, dan desain sosial media XashyDesign",
+    image: "/images/showcase-branding-1.jpeg",
+    images: [
+      "/images/showcase-branding-1.jpeg",
+      "/images/showcase-branding-2.jpeg",
+    ],
+    alt: "Showcase identitas brand, logo, jersey, dan desain sosial media XashyDesign",
     href: "/pricelist?tab=lainnya",
   },
 ];
@@ -150,7 +166,7 @@ export const SERVICES: ServiceItem[] = [
     shortTitle: "Stream Branding",
     description:
       "Paket elemen branding di layar live: custom logo kecil, store icons, badge, hingga mini promo overlay untuk meningkatkan konversi.",
-    priceFrom: "IDR 50K",
+    priceFrom: "IDR 55K",
     tag: "Branding",
     href: "/pricelist?tab=lainnya",
   },
@@ -307,7 +323,7 @@ export const OTHER_DESIGNS = [
     subtitle: "Custom Logo • Store Icons • Mini Promo Overlay • Livestream Branding",
     description:
       "Elemen branding di layar livestream, termasuk logo kecil, badge, dan overlay promosi.",
-    price: "IDR 50.000",
+    price: "IDR 55.000",
     orderName: "Stream Branding Overlay Video",
   },
   {

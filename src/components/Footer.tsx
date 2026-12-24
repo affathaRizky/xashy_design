@@ -129,7 +129,7 @@ export default function Footer() {
       {/* Oversized Architectural Wordmark */}
       <div className="pointer-events-none select-none overflow-hidden px-2 -mb-4 sm:-mb-7">
         <p className="font-display font-extrabold text-[clamp(3.6rem,15.5vw,14rem)] tracking-[-0.05em] leading-[0.82] text-bone/[0.03] text-center whitespace-nowrap">
-          XASHYDESIGN
+          XASHY
         </p>
       </div>
     </footer>

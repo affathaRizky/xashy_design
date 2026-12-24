@@ -252,12 +252,14 @@ export const OVERLAY_TIERS: OverlayTier[] = [
     orderName: "Overlay Live Stream Premium",
     badge: "Lengkap",
     description:
-      "Untuk desain kompleks dengan banyak detail, efek 3D, 1 karakter animasi, background animasi, dan komposisi khusus.",
+      "Desain overlay kompleks dengan detail khusus, efek 3D, background animasi, dan komposisi custom.",
     features: [
       { label: "Frame Facecam", note: "Pakai / Tidak" },
       { label: "Landscape atau Portrait" },
       { label: "+1 Karakter Animasi", note: "Berlaku Kelipatan" },
       { label: "Efek 3D & Background Animasi" },
+      { label: "1 Karakter = 2 Overlay (Portrait + Landscape, desain sama)"},
+      { label: "2 Karakter = 1 Overlay (2 animasi berbeda, pilih 1 format)"}
     ],
   },
 ];

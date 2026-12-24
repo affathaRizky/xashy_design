@@ -221,7 +221,7 @@ export const OVERLAY_TIERS: OverlayTier[] = [
   {
     id: "basic",
     name: "BASIC",
-    price: "IDR 50.000",
+    price: "IDR 55.000",
     orderName: "Overlay Live Stream Basic",
     description:
       "Untuk desain sederhana, clean, dan minimalis tanpa karakter animasi.",
